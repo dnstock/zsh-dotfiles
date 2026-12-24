@@ -22,9 +22,7 @@ _add_function cdbrew "Change to install dir of any Homebrew package" \
 cdbrew() {
     __myzsh_brew_installed || return 1
     if [ -z "$1" ]; then
-        echo "Returns the install directory of a Homebrew package"
-        echo "Example: cdbrew mysql => cd /usr/local/opt/mysql"
-        echo "\nUsage: cdbrew <package>"
+        __myzsh_function_help
         return 1
     fi
     # For formulae
@@ -37,18 +35,16 @@ cdbrew() {
     cd $DIR
 }
 
-_add_function brew_name "Get the canonical name of a Homebrew package (needs jq installed)" \
+_add_function brew_name "Get the canonical name of a Homebrew package" \
     "brew_name <package>" "brew_name clasp => clingo"
 brew_name() {
     __myzsh_brew_installed || return 1
     if ! command -v jq &> /dev/null; then
-        echo "jq is required for this function. Please install it first."
+        echo "jq is required for this function. Please run 'brew install jq' first."
         return 1
     fi
     if [ -z "$1" ]; then
-        echo "Returns the canonical name of a Homebrew package"
-        echo "Example: brew_name clasp => clingo"
-        echo "\nUsage: brew_name <package>"
+        __myzsh_function_help
         return 1
     fi
     brew info --json=v2 "$1" | jq -r '.formulae[0].name';

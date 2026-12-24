@@ -144,6 +144,8 @@ __myzsh_info() {
     local kind=$1 plural=$2 name=$3
     local desc_var=__myzsh_${kind}_desc
     local -a names=(${(Pko)desc_var})
+    # Returns the index of "--verbose" in $@, or 0 if not found
+    local -i is_verbose=$(( $@[(Ie)--verbose] > 0 ))
     case "$name" in
         ""|-h|--help)
             print "Usage: ${kind}_info <name> | --all"
@@ -153,7 +155,7 @@ __myzsh_info() {
         -a|--all)
             print "[ Custom ${plural}: ${#names} ]\n"
             for name in $names; do
-                __myzsh_info $kind $plural $name
+                __myzsh_info $kind $plural $name --verbose
                 print ""
             done
             ;;
@@ -163,8 +165,12 @@ __myzsh_info() {
                 print "For a list of available ${(L)plural}, run: ${kind}_info -h"
                 return 1
             fi
-            print "${(C)kind}: \033[1m${name}\033[0m"
-            print "Description: \033[38;5;156m${${(P)desc_var}[$name]}\033[0m"
+            if (( is_verbose )); then
+                print "${(C)kind}: \033[1m${name}\033[0m"
+                print "Description: \033[38;5;156m${${(P)desc_var}[$name]}\033[0m"
+            else
+                print "\033[38;5;156m${${(P)desc_var}[$name]}\033[0m"
+            fi
             # print -r: show usage and example text literally
             if [[ "$kind" == alias ]]; then
                 print -r -- "Command: "$'\033[38;5;159m'"${__myzsh_alias_cmd[$name]}"$'\033[0m'
@@ -180,10 +186,15 @@ __myzsh_info() {
     esac
 }
 
+__myzsh_function_help() {
+    # pass the name of the original calling function
+    __myzsh_info function Functions "$funcstack[-1]"
+}
+
 alias_info() {
-    __myzsh_info alias Aliases "$1"
+    __myzsh_info alias Aliases "$@"
 }
 
 function_info() {
-    __myzsh_info function Functions "$1"
+    __myzsh_info function Functions "$@"
 }
