@@ -9,7 +9,5 @@ log/
 .idea
 
 # non-example files
+3_projects.zsh
 lsd_config.yaml
-
-# personal project scripts
-zz_project*

@@ -1,0 +1,33 @@
+#
+# Project-specific aliases and functions
+#
+# This file is unique to each user. Add your own projects here.
+#
+# Usage: _project <title> [inactive]
+#
+# - Everything added with `_add_alias` and `_add_function` after `_project`
+#   is listed under the project's title in the startup summary.
+# - Add `inactive` to skip a project without deleting it, and remove it to
+#   re-engage with the project later.
+# - Guard any other code (functions, exports, ...) with `&& { ... }`, which
+#   only runs while the project is active.
+#
+# Please see the README file for more information.
+
+# == EXAMPLES ==
+#
+# _project "Example Project" && {
+#     _add_alias cdexample/ee 'cd ~/code/example' 'Go to the Example project'
+#     _add_alias codeee 'ee && code .' 'Open the Example project in VS Code'
+#
+#     _add_function example_logs "Follow the logs of the Example project"
+#     function example_logs() {
+#         tail -f ~/code/example/log/development.log
+#     }
+# }
+#
+# _project "Example Inactive Project" inactive && {
+#     _add_alias cdold 'cd ~/code/old-example' 'Go to the Old Example project'
+# }
+#
+# == END EXAMPLES ==

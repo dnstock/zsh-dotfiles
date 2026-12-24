@@ -54,7 +54,7 @@ An `lsd_config.yaml` file can be used to manage configuration from within this r
 
 Create a configuration file from the included example file:
 ```
-cp lsd_config.example.yaml lsd_config.yaml
+cp lsd_config.yaml.example lsd_config.yaml
 ```
 
 When LSD is detected, this configuration will be automatically symlinked to `~/.config/lsd/config.yaml`.
@@ -95,11 +95,46 @@ View specific alias or functions:
     ├── 0_init.zsh         # Core declarations
     ├── 1_aliases.zsh      # General aliases
     ├── 2_functions.zsh    # General functions
+    ├── 3_projects.zsh     # Your projects (edit this)
     ├── lsd_config.yaml    # LSD configuration (optional)
     ├── [...]              # Scope-specific scripts
     └── zz_end.zsh         # Clean up and summarize
 
 Script files get processed in alphabetical order.
+
+## Projects
+
+Aliases and functions that only matter for a particular project live in `3_projects.zsh`.
+
+First, create a projects file from the included example file:
+```
+cp 3_projects.zsh.example 3_projects.zsh
+```
+
+### Examples
+```zsh
+_project "My App" && {
+    _add_alias cdapp/aa 'cd ~/code/my-app' 'Go to My App'   # creates `cdapp` and `aa`
+    _add_alias codeaa 'aa && code .' 'Open My App in VS Code'
+}
+
+_project "Old App" inactive && {
+    _add_alias cdold 'cd ~/code/old-app' 'Go to Old App'
+}
+```
+
+- Everything added with `_add_alias` and `_add_function` after `_project` is listed under the project's title, after the general summary at shell startup.
+- A project is active unless `inactive` is specified. An inactive project's scripts are skipped without deleting them, so you can re-engage later by removing the word. Inactive projects are listed in a single dimmed line.
+- Any other code (functions, exports, ...) goes inside the `&& { ... }` block, which only runs while the project is active.
+- A project ends with the file that declared it, so projects can also be declared in files of their own.
+
+### Multiple Names
+
+`_add_alias` accepts several names separated by slashes. The extra names are created as aliases of the first:
+
+```zsh
+_add_alias someone/some1/somebody 'echo hi' 'Say hi'
+```
 
 ## Contributing
 
