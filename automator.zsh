@@ -2,7 +2,9 @@
 # Automator-specific scripts, functions and aliases
 #
 
-_add_function set-workflow-types "Manage Automator Quick Action file types"
+_add_function set-workflow-types "Manage Automator Quick Action file types" \
+    "set-workflow-types <UTI[,UTI...]> <workflow> [workflow...] | --list [workflow...] | --help" \
+    'set-workflow-types public.png "Optimize PNG"'
 function set-workflow-types() {
     emulate -L zsh
     setopt local_options no_nomatch

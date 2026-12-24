@@ -15,6 +15,8 @@ typeset -r __myzsh_path="$(cd -- "$(dirname -- "${(%):-%x}")" && pwd)"
 typeset -A __myzsh_alias_cmd
 typeset -A __myzsh_alias_desc
 typeset -A __myzsh_function_desc
+typeset -A __myzsh_function_usage
+typeset -A __myzsh_function_example
 
 # Summary state (printed and then unset by zz_end.zsh)
 typeset -a __myzsh_aliases             # General aliases
@@ -104,10 +106,14 @@ _add_alias() {
     done
 }
 
-# Usage: _add_function <name> [description]
+# Usage: _add_function <name> [description] [usage] [example]
+# e.g. _add_function ver "Get the version of an app" "ver <app>" "ver Safari"
 _add_function() {
     __myzsh_track functions $1 || return 0
     __myzsh_function_desc[$1]=$2
+    [[ -n "$3" ]] && __myzsh_function_usage[$1]=$3
+    [[ -n "$4" ]] && __myzsh_function_example[$1]=$4
+    return 0
 }
 
 # Usage: _project <title> [inactive]
@@ -158,10 +164,18 @@ __myzsh_info() {
                 return 1
             fi
             print "${(C)kind}: \033[1m${name}\033[0m"
-            if [[ "$kind" == alias ]]; then
-                print "Command: \033[38;5;159m${__myzsh_alias_cmd[$name]}\033[0m"
-            fi
             print "Description: \033[38;5;156m${${(P)desc_var}[$name]}\033[0m"
+            # print -r: show usage and example text literally
+            if [[ "$kind" == alias ]]; then
+                print -r -- "Command: "$'\033[38;5;159m'"${__myzsh_alias_cmd[$name]}"$'\033[0m'
+            elif [[ "$kind" == function ]]; then
+                if [[ -n "${__myzsh_function_usage[$name]}" ]]; then
+                    print -r -- "Usage: "$'\033[38;5;159m'"${__myzsh_function_usage[$name]}"$'\033[0m'
+                fi
+                if [[ -n "${__myzsh_function_example[$name]}" ]]; then
+                    print -r -- "Example: "$'\033[38;5;159m'"${__myzsh_function_example[$name]}"$'\033[0m'
+                fi
+            fi
             ;;
     esac
 }

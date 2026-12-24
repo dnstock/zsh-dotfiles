@@ -25,14 +25,16 @@ function __myzsh_get_full_version() {
     fi
 }
 
-_add_function java_use "Switch between Java versions on the fly (ex: java_use 1.8)"
+_add_function java_use "Switch between Java versions on the fly" \
+    "java_use <version>" "java_use 1.8"
 function java_use() {
     export JAVA_HOME=$(/usr/libexec/java_home -v $1)
     export PATH=$JAVA_HOME/bin:$PATH
     java -version
 }
 
-_add_function jdk_use "Switch between Java versions installed with SDKMAN (ex: jdk_use 21 or jdk_use 21.0.8-tem)"
+_add_function jdk_use "Switch between Java versions installed with SDKMAN" \
+    "jdk_use <major_version|full_version>" "jdk_use 21 or jdk_use 21.0.8-tem"
 function jdk_use() {
     local full_version
     # if no argument provided, show usage
@@ -45,12 +47,13 @@ function jdk_use() {
     java -version
 }
 
-_add_function jdk_default "Set default Java version installed with SDKMAN (ex: jdk_default 21 or jdk_default 21.0.8-tem)"
+_add_function jdk_default "Set default Java version installed with SDKMAN" \
+    "jdk_default <major_version|full_version>" "jdk_default 21 or jdk_default 21.0.8-tem"
 function jdk_default() {
     local full_version
         # if no argument provided, show usage
         if [[ -z $1 ]]; then
-            echo 'Usage: jdk_default <major_version> or jdk_use <full_version>'
+            echo 'Usage: jdk_default <major_version> or jdk_default <full_version>'
             return 1
         fi
         full_version=$(__myzsh_get_full_version $1) || return 1

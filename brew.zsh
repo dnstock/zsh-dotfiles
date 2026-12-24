@@ -17,7 +17,8 @@ __myzsh_brew_installed() {
     fi
 }
 
-_add_function cdbrew "Change to install dir of any Homebrew package (ex: cdbrew mysql = cd /usr/local/opt/mysql)"
+_add_function cdbrew "Change to install dir of any Homebrew package" \
+    "cdbrew <package>" "cdbrew mysql => cd /usr/local/opt/mysql"
 cdbrew() {
     __myzsh_brew_installed || return 1
     if [ -z "$1" ]; then
@@ -36,7 +37,8 @@ cdbrew() {
     cd $DIR
 }
 
-_add_function brew_name "Get the canonical name of a Homebrew package (ex: brewname clasp = clingo) - needs jq installed"
+_add_function brew_name "Get the canonical name of a Homebrew package (needs jq installed)" \
+    "brew_name <package>" "brew_name clasp => clingo"
 brew_name() {
     __myzsh_brew_installed || return 1
     if ! command -v jq &> /dev/null; then
@@ -45,8 +47,8 @@ brew_name() {
     fi
     if [ -z "$1" ]; then
         echo "Returns the canonical name of a Homebrew package"
-        echo "Example: brewname clasp => clingo"
-        echo "\nUsage: brewname <package>"
+        echo "Example: brew_name clasp => clingo"
+        echo "\nUsage: brew_name <package>"
         return 1
     fi
     brew info --json=v2 "$1" | jq -r '.formulae[0].name';
